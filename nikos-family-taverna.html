@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B4F72">
+<title>Nikos Family Taverna – Menu</title>
+<style>
+  :root{
+    --sea:#1B4F72;
+    --sea-light:#3D7CA8;
+    --sand:#FAF6EE;
+    --terracotta:#C1633D;
+    --line:#E6DCC7;
+    --ink:#2B2B2B;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--sand);
+    color:var(--ink);
+    line-height:1.45;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===== HEADER ===== */
+  .site-header{position:sticky;top:0;z-index:50;background:var(--sea);box-shadow:0 2px 10px rgba(0,0,0,.15)}
+  .topbar{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem;padding:.7rem 1rem;color:#fff;flex-wrap:wrap}
+  .brand-name{font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;font-weight:700;letter-spacing:.5px}
+  .brand-tag{font-size:.72rem;opacity:.85}
+  .lang-toggle{display:flex;gap:.3rem}
+  .lang-btn{
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.35);
+    color:#fff;
+    padding:.35rem .65rem;
+    border-radius:6px;
+    font-size:.78rem;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .lang-btn.active{background:var(--terracotta);border-color:var(--terracotta)}
+
+  .wave{display:block;width:100%;height:12px;fill:var(--sea-light)}
+
+  /* category nav */
+  .catnav{display:flex;gap:.4rem;overflow-x:auto;padding:.55rem .8rem;background:#fff;border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch}
+  .catnav a{
+    flex:0 0 auto;
+    text-decoration:none;
+    color:var(--sea);
+    font-weight:700;
+    font-size:.85rem;
+    padding:.4rem .9rem;
+    border:1.5px solid var(--sea);
+    border-radius:20px;
+    white-space:nowrap;
+  }
+  .catnav a:active{background:var(--sea);color:#fff}
+
+  /* ===== LAYOUT ===== */
+  main{max-width:680px;margin:0 auto;padding:1rem}
+  section{scroll-margin-top:118px;padding-top:.5rem}
+  .section-title{
+    font-family:Georgia,'Times New Roman',serif;
+    font-size:1.5rem;
+    color:var(--sea);
+    margin:1.4rem 0 .9rem;
+    padding-bottom:.25rem;
+    border-bottom:3px solid var(--terracotta);
+    display:inline-block;
+  }
+
+  /* ===== DISH CARD ===== */
+  .card{
+    display:flex;
+    flex-direction:column;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    overflow:hidden;
+    margin-bottom:1rem;
+    box-shadow:0 1px 3px rgba(0,0,0,.04);
+  }
+  .card .photo{
+    width:100%;
+    aspect-ratio:16/9;
+    background:linear-gradient(135deg,var(--line),var(--sand));
+    display:flex;align-items:center;justify-content:center;
+    color:#9b8f76;
+    font-size:.78rem;
+    text-align:center;
+    line-height:1.4;
+  }
+  .card-body{padding:.75rem 1rem 1rem}
+  .card-head{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem}
+  .dish-name{font-weight:700;font-size:1.05rem}
+  .price{font-weight:800;color:var(--terracotta);font-size:1.05rem;white-space:nowrap}
+  .dish-desc{font-size:.9rem;color:#555;margin-top:.3rem}
+  .icons{margin-top:.45rem;font-size:1.05rem;letter-spacing:.15rem}
+
+  @media(min-width:640px){
+    .card{flex-direction:row}
+    .card .photo{width:170px;aspect-ratio:auto;flex:0 0 170px}
+  }
+
+  /* ===== FOOTER ===== */
+  footer{max-width:680px;margin:1rem auto 0;padding:1.5rem 1rem 3rem;font-size:.78rem;color:#7a7062;border-top:1px solid var(--line)}
+  footer .legend{margin-bottom:.7rem;line-height:1.9}
+  footer .credit{opacity:.6}
+  footer .star{margin-bottom:.5rem;font-weight:700;color:var(--sea)}
+
+  /* ===== LANGUAGE SWITCHER ===== */
+  [data-lang]{display:none}
+  .lang-en [data-lang="en"],
+  .lang-de [data-lang="de"],
+  .lang-it [data-lang="it"],
+  .lang-gr [data-lang="gr"]{display:block}
+
+  @media(max-width:380px){
+    section{scroll-margin-top:142px}
+  }
+</style>
+</head>
+<body class="lang-en">
+
+<header class="site-header">
+  <div class="topbar">
+    <div>
+      <div class="brand-name">Nikos Family Taverna</div>
+      <div class="brand-tag" data-lang="en">Traditional Taverna · Under the Olive Trees, Corfu</div>
+      <div class="brand-tag" data-lang="de">Traditionelle Taverne · Unter den Olivenbäumen, Korfu</div>
+      <div class="brand-tag" data-lang="it">Taverna Tradizionale · Sotto gli Ulivi, Corfù</div>
+      <div class="brand-tag" data-lang="gr">Παραδοσιακή Ταβέρνα · Κάτω από τις Ελιές, Κέρκυρα</div>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="de">DE</button>
+      <button class="lang-btn" data-lang="it">IT</button>
+      <button class="lang-btn" data-lang="gr">ΕΛ</button>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 20" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0,10 C150,20 350,0 600,10 C850,20 1050,0 1200,10 L1200,20 L0,20 Z"></path>
+  </svg>
+  <nav class="catnav">
+    <a href="#appetizers">
+      <span data-lang="en">Starters</span>
+      <span data-lang="de">Vorspeisen</span>
+      <span data-lang="it">Antipasti</span>
+      <span data-lang="gr">Ορεκτικά</span>
+    </a>
+    <a href="#mains">
+      <span data-lang="en">Mains</span>
+      <span data-lang="de">Hauptgerichte</span>
+      <span data-lang="it">Piatti Principali</span>
+      <span data-lang="gr">Κυρίως Πιάτα</span>
+    </a>
+    <a href="#drinks">
+      <span data-lang="en">Drinks</span>
+      <span data-lang="de">Getränke</span>
+      <span data-lang="it">Bevande</span>
+      <span data-lang="gr">Ποτά</span>
+    </a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ================= APPETIZERS ================= -->
+  <section id="appetizers">
+    <h2 class="section-title">
+      <span data-lang="en">Starters</span>
+      <span data-lang="de">Vorspeisen</span>
+      <span data-lang="it">Antipasti</span>
+      <span data-lang="gr">Ορεκτικά</span>
+    </h2>
+
+    <!-- Greek Salad -->
+    <article class="card">
+      <div class="photo">📷<br>Photo</div>
+      <div class="card-body">
+        <div class="card-head">
+          <div class="dish-name">
+            <span data-lang="en">Greek Salad</span>
+            <span data-lang="de">Griechischer Salat</span>
+            <span data-lang="it">Insalata Greca</span>
+            <span data-lang="gr">Χωριάτικη Σαλάτα</span>
+          </div>
+          <div class="price">€0.00</div>
+        </div>
+        <div class="dish-desc">
+          <span data-lang="en">Crisp tomatoes, cucumber, onion, green pepper and olives, topped with a generous slab of feta and oregano.</span>
+          <span data-lang="de">Knackige Tomaten, Gurke, Zwiebel, grüne Paprika und Oliven, mit einer großzügigen Scheibe Feta und Oregano.</span>
+          <span data-lang="it">Pomodori freschi, cetriolo, cipolla, peperone verde e olive, con una generosa fetta di feta e origano.</span>
+          <span data-lang="gr">Ντομάτα, αγγούρι, κρεμμύδι, πιπεριά και ελιές με φέτα και ρίγανη.</span>
+        </div>
+        <div class="icons" title="Vegetarian, contains dairy">🌱 🧀</div>
+      </div>
+    </article>
+
+    <!-- Saganaki -->
+    <article class="card">
+      <div class="photo">📷<br>Photo</div>
+      <div class="card-body">
+        <div class="card-head">
+          <div class="dish-name">
+            <span data-lang="en">Saganaki</span>
+            <span data-lang="de">Saganaki</span>
+            <span data-lang="it">Saganaki</span>
+            <span data-lang="gr">Σαγανάκι</span>
+          </div>
+          <div class="price">€0.00</div>
+        </div>
+        <div class="dish-desc">
+          <span data-lang="en">Pan-fried cheese with a crispy golden crust and a melt-in-the-middle centre. Simple, hot, addictive.</span>
+          <span data-lang="de">In der Pfanne gebratener Käse mit knuspriger goldener Kruste und cremigem Kern. Einfach, heiß, unwiderstehlich.</span>
+          <span data-lang="it">Formaggio fritto in padella con crosta dorata e croccante e cuore filante. Semplice, caldo, irresistibile.</span>
+          <span data-lang="gr">Τηγανητό τυρί με τραγανή κρούστα και λιωμένη καρδιά. Απλό, ζεστό, απίθανο.</span>
+        </div>
+        <div class="icons" title="Vegetarian, contains dairy">🌱 🧀</div>
+      </div>
+    </article>
+
+    <!-- Fried Gavros -->
+    <article class="card">
+      <div class="photo">📷<br>Photo</div>
+      <div class="card-body">
+        <div class="card-head">
+          <div class="dish-name">
+            <span data-lang="en">Fried Gavros (Anchovies)</span>
+            <span data-lang="de">Gebratene Sardellen (Gavros)</span>
+            <span data-lang="it">Gavros Fritti (Acciughe)</span>
+            <span data-lang="gr">Τηγανητός Γαύρος</span>
+          </div>
+          <div class="price">€0.00</div>
+        </div>
+        <div class="dish-desc">
+          <span data-lang="en">Crispy pan-fried anchovies, lightly salted — a classic seaside snack, perfect with ouzo.</span>
+          <span data-lang="de">Knusprig gebratene Sardellen, leicht gesalzen — der klassische Snack am Meer, perfekt zu Ouzo.</span>
+          <span data-lang="it">Acciughe fritte e croccanti, leggermente salate — il classico spuntino di mare, perfetto con l'ouzo.</span>
+          <span data-lang="gr">Τραγανοί τηγανητοί γαύροι, ελαφρά αλατισμένοι — κλασικός μεζές δίπλα στη θάλασσα.</span>
+        </div>
+        <div class="icons" title="Contains fish">🐟</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= MAINS ================= -->
+  <section id="mains">
+    <h2 class="section-title">
+      <span data-lang="en">Mains</span>
+      <span data-lang="de">Hauptgerichte</span>
+      <span data-lang="it">Piatti Principali</span>
+      <span data-lang="gr">Κυρίως Πιάτα</span>
+    </h2>
+
+    <!-- Catch of the Day -->
+    <article class="card">
+      <div class="photo">📷<br>Photo</div>
+      <div class="card-body">
+        <div class="card-head">
+          <div class="dish-name">
+            <span data-lang="en">Catch of the Day (Grilled)</span>
+            <span data-lang="de">Fang des Tages (gegrillt)</span>
+            <span data-lang="it">Pesce del Giorno (alla griglia)</span>
+            <span data-lang="gr">Ψάρι Ημέρας (στη Σχάρα)</span>
+          </div>
+          <div class="price">€0.00</div>
+        </div>
+        <div class="dish-desc">
+          <span data-lang="en">Fresh sea bream or sea bass, grilled whole and simply dressed with lemon and olive oil.</span>
+          <span data-lang="de">Frische Goldbrasse oder Wolfsbarsch, ganz gegrillt und schlicht mit Zitrone und Olivenöl angerichtet.</span>
+          <span data-lang="it">Orata o branzino freschi, grigliati interi e conditi semplicemente con limone e olio d'oliva.</span>
+          <span data-lang="gr">Φρέσκη τσιπούρα ή λαβράκι, ψητό ολόκληρο με λεμόνι και ελαιόλαδο.</span>
+        </div>
+        <div class="icons" title="Contains fish">🐟</div>
+      </div>
+    </article>
+
+    <!-- Pork Souvlaki -->
+    <article class="card">
+      <div class="photo">📷<br>Photo</div>
+      <div class="card-body">
+        <div class="card-head">
+          <div class="dish-name">
+            <span data-lang="en">Pork Souvlaki</span>
+            <span data-lang="de">Schweine-Souvlaki</span>
+            <span data-lang="it">Souvlaki di Maiale</span>
+            <span data-lang="gr">Σουβλάκι Χοιρινό</span>
+          </div>
+          <div class="price">€0.00</div>
+        </div>
+        <div class="dish-desc">
+          <span data-lang="en">Skewers of pork grilled over charcoal, served with fries, fresh salad and pita.</span>
+          <span data-lang="de">Schweinefleischspieße vom Holzkohlegrill, serviert mit Pommes, frischem Salat und Pita.</span>
+          <span data-lang="it">Spiedini di maiale grigliati alla brace, serviti con patatine, insalata fresca e pita.</span>
+          <span data-lang="gr">Σουβλάκι χοιρινό στα κάρβουνα, σερβίρεται με πατάτες, φρέσκη σαλάτα και πίτα.</span>
+        </div>
+        <div class="icons" title="Contains meat">🥩</div>
+      </div>
+    </article>
+
+    <!-- Moussaka -->
+    <article class="card">
+      <div class="photo">📷<br>Photo</div>
+      <div class="card-body">
+        <div class="card-head">
+          <div class="dish-name">
+            <span data-lang="en">Moussaka</span>
+            <span data-lang="de">Moussaka</span>
+            <span data-lang="it">Moussaka</span>
+            <span data-lang="gr">Μουσακάς</span>
+          </div>
+          <div class="price">€0.00</div>
+        </div>
+        <div class="dish-desc">
+          <span data-lang="en">Layers of eggplant, potato and spiced beef mince, topped with creamy béchamel and baked until golden.</span>
+          <span data-lang="de">Schichten aus Aubergine, Kartoffel und gewürztem Rinderhack, überzogen mit cremiger Béchamelsauce, goldbraun gebacken.</span>
+          <span data-lang="it">Strati di melanzane, patate e carne macinata speziata, ricoperti di besciamella cremosa e gratinati al forno.</span>
+          <span data-lang="gr">Στρώσεις μελιτζάνας, πατάτας και κιμά με μπεσαμέλ, ψημένο στο φούρνο.</span>
+        </div>
+        <div class="icons" title="Contains meat and dairy">🥩 🧀</div>
+      </div>
+    </article>
+
+    <!-- Sofrito -->
+    <article class="card">
+      <div class="photo">📷<br>Photo</div>
+      <div class="card-body">
+        <div class="card-head">
+          <div class="dish-name">
+            <span data-lang="en">Sofrito</span>
+            <span data-lang="de">Sofrito</span>
+            <span data-lang="it">Sofrito</span>
+            <span data-lang="gr">Σοφρίτο</span>
+          </div>
+          <div class="price">€0.00</div>
+        </div>
+        <div class="dish-desc">
+          <span data-lang="en">Tender beef slow-cooked in a garlicky white wine and vinegar sauce — a true Corfu classic.</span>
+          <span data-lang="de">Zartes Rindfleisch, langsam geschmort in einer Knoblauch-Weißwein-Essig-Sauce — ein echter Korfu-Klassiker.</span>
+          <span data-lang="it">Tenero manzo cotto lentamente in salsa bianca all'aglio, vino bianco e aceto — un classico di Corfù.</span>
+          <span data-lang="gr">Μοσχάρι μαγειρεμένο σε λευκή σάλτσα με σκόρδο και ξύδι — γνήσια κερκυραϊκή συνταγή.</span>
+        </div>
+        <div class="icons" title="Contains meat">🥩</div>
+      </div>
+    </article>
+
+    <!-- Pastitsada -->
+    <article class="card">
+      <div class="photo">📷<br>Photo</div>
+      <div class="card-body">
+        <div class="card-head">
+          <div class="dish-name">
+            <span data-lang="en">Pastitsada</span>
+            <span data-lang="de">Pastitsada</span>
+            <span data-lang="it">Pastitsada</span>
+            <span data-lang="gr">Παστιτσάδα</span>
+          </div>
+          <div class="price">€0.00</div>
+        </div>
+        <div class="dish-desc">
+          <span data-lang="en">Slow-braised beef in a rich tomato and spice sauce, served over pasta — Corfu's signature Sunday dish.</span>
+          <span data-lang="de">Langsam geschmortes Rindfleisch in würziger Tomatensauce, serviert mit Pasta — das traditionelle Sonntagsgericht Korfus.</span>
+          <span data-lang="it">Manzo brasato lentamente in salsa di pomodoro speziata, servito con pasta — il piatto tipico della domenica a Corfù.</span>
+          <span data-lang="gr">Μοσχάρι κοκκινιστό σε σάλτσα ντομάτας με μπαχαρικά, σερβίρεται με μακαρόνια.</span>
+        </div>
+        <div class="icons" title="Contains meat">🥩</div>
+      </div>
+    </article>
+  </section>
+
+  <!-- ================= DRINKS ================= -->
+  <section id="drinks">
+    <h2 class="section-title">
+      <span data-lang="en">Drinks</span>
+      <span data-lang="de">Getränke</span>
+      <span data-lang="it">Bevande</span>
+      <span data-lang="gr">Ποτά</span>
+    </h2>
+
+    <!-- House Wine -->
+    <article class="card">
+      <div class="photo">📷<br>Photo</div>
+      <div class="card-body">
+        <div class="card-head">
+          <div class="dish-name">
+            <span data-lang="en">House Wine (carafe)</span>
+            <span data-lang="de">Hauswein (Karaffe)</span>
+            <span data-lang="it">Vino della casa (caraffa)</span>
+            <span data-lang="gr">Χύμα Κρασί (καράφα)</span>
+          </div>
+          <div class="price">€0.00</div>
+        </div>
+        <div class="dish-desc">
+          <span data-lang="en">Homemade red or white wine, served chilled by the carafe.</span>
+          <span data-lang="de">Hausgemachter Rot- oder Weißwein, gekühlt in der Karaffe serviert.</span>
+          <span data-lang="it">Vino rosso o bianco della casa, servito fresco in caraffa.</span>
+          <span data-lang="gr">Σπιτικό κόκκινο ή λευκό κρασί, σερβίρεται κρύο σε καράφα.</span>
+        </div>
+        <div class="icons" title="Vegan">🌱</div>
+      </div>
+    </article>
+
+    <!-- Greek Coffee -->
+    <article class="card">
+      <div class="photo">📷<br>Photo</div>
+      <div class="card-body">
+        <div class="card-head">
+          <div class="dish-name">
+            <span data-lang="en">Greek Coffee</span>
+            <span data-lang="de">Griechischer Kaffee</span>
+            <span data-lang="it">Caffè Greco</span>
+            <span data-lang="gr">Ελληνικός Καφές</span>
+          </div>
+          <div class="price">€0.00</div>
+        </div>
+        <div class="dish-desc">
+          <span data-lang="en">Traditional coffee boiled in a copper pot, served slow and strong.</span>
+          <span data-lang="de">Traditioneller Kaffee, in einem Kupfertopf gekocht, langsam und stark serviert.</span>
+          <span data-lang="it">Caffè tradizionale bollito in un bricco di rame, servito lento e forte.</span>
+          <span data-lang="gr">Παραδοσιακός καφές βρασμένος σε μπρίκι, σερβίρεται αργά και δυνατός.</span>
+        </div>
+        <div class="icons" title="Vegan">🌱</div>
+      </div>
+    </article>
+
+    <!-- Ouzo -->
+    <article class="card">
+      <div class="photo">📷<br>Photo</div>
+      <div class="card-body">
+        <div class="card-head">
+          <div class="dish-name">
+            <span data-lang="en">Ouzo</span>
+            <span data-lang="de">Ouzo</span>
+            <span data-lang="it">Ouzo</span>
+            <span data-lang="gr">Ούζο</span>
+          </div>
+          <div class="price">€0.00</div>
+        </div>
+        <div class="dish-desc">
+          <span data-lang="en">Anise-flavoured spirit, served ice-cold — the perfect companion to mezes.</span>
+          <span data-lang="de">Anisschnaps, eisgekühlt serviert — der perfekte Begleiter zu Mezedes.</span>
+          <span data-lang="it">Distillato all'anice, servito ghiacciato — l'accompagnamento perfetto ai mezedes.</span>
+          <span data-lang="gr">Ούζο με γεύση γλυκάνισου, σερβίρεται παγωμένο — ιδανικό με μεζέδες.</span>
+        </div>
+        <div class="icons" title="Vegan">🌱</div>
+      </div>
+    </article>
+
+    <!-- Mythos Beer -->
+    <article class="card">
+      <div class="photo">📷<br>Photo</div>
+      <div class="card-body">
+        <div class="card-head">
+          <div class="dish-name">
+            <span data-lang="en">Mythos Beer</span>
+            <span data-lang="de">Mythos Bier</span>
+            <span data-lang="it">Birra Mythos</span>
+            <span data-lang="gr">Μπύρα Mythos</span>
+          </div>
+          <div class="price">€0.00</div>
+        </div>
+        <div class="dish-desc">
+          <span data-lang="en">Crisp Greek lager, ice-cold and easy-drinking.</span>
+          <span data-lang="de">Spritziges griechisches Lagerbier, eiskalt und leicht zu trinken.</span>
+          <span data-lang="it">Birra greca leggera e frizzante, servita ben fredda.</span>
+          <span data-lang="gr">Ελαφριά ελληνική μπύρα, παγωμένη και ευκολόπιοτη.</span>
+        </div>
+        <div class="icons" title="Vegan">🌱</div>
+      </div>
+    </article>
+
+    <!-- Fresh Lemonade -->
+    <article class="card">
+      <div class="photo">📷<br>Photo</div>
+      <div class="card-body">
+        <div class="card-head">
+          <div class="dish-name">
+            <span data-lang="en">Fresh Lemonade</span>
+            <span data-lang="de">Frische Limonade</span>
+            <span data-lang="it">Limonata Fresca</span>
+            <span data-lang="gr">Φρέσκη Λεμονάδα</span>
+          </div>
+          <div class="price">€0.00</div>
+        </div>
+        <div class="dish-desc">
+          <span data-lang="en">Freshly squeezed lemons with a hint of mint, made to order.</span>
+          <span data-lang="de">Frisch gepresste Zitronen mit etwas Minze, auf Bestellung zubereitet.</span>
+          <span data-lang="it">Limoni appena spremuti con un tocco di menta, preparata al momento.</span>
+          <span data-lang="gr">Φρεσκοστυμμένη λεμονάδα με μέντα, φτιαγμένη τη στιγμή της παραγγελίας.</span>
+        </div>
+        <div class="icons" title="Vegan">🌱</div>
+      </div>
+    </article>
+
+  </section>
+
+</main>
+
+<footer>
+  <div class="star">⭐ 4.3 · 286 Google reviews</div>
+  <div class="legend">
+    <span data-lang="en">🌱 Vegetarian &nbsp; 🥩 Contains meat &nbsp; 🐟 Contains fish &nbsp; 🧀 Dairy &nbsp; 🌶️ Spicy</span>
+    <span data-lang="de">🌱 Vegetarisch &nbsp; 🥩 Enthält Fleisch &nbsp; 🐟 Enthält Fisch &nbsp; 🧀 Milchprodukte &nbsp; 🌶️ Scharf</span>
+    <span data-lang="it">🌱 Vegetariano &nbsp; 🥩 Contiene carne &nbsp; 🐟 Contiene pesce &nbsp; 🧀 Latticini &nbsp; 🌶️ Piccante</span>
+    <span data-lang="gr">🌱 Χωρίς κρέας &nbsp; 🥩 Περιέχει κρέας &nbsp; 🐟 Περιέχει ψάρι &nbsp; 🧀 Γαλακτοκομικά &nbsp; 🌶️ Πικάντικο</span>
+  </div>
+  <div class="credit">Menu by [YOUR BRAND] · [yourbrand.gr]</div>
+</footer>
+
+<script>
+  document.querySelectorAll('.lang-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.body.className = 'lang-' + btn.dataset.lang;
+      document.querySelectorAll('.lang-btn').forEach(function(b){
+        b.classList.toggle('active', b === btn);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
